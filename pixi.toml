@@ -1,11 +1,13 @@
 [workspace]
-channels = ["conda-forge"]
+channels = ["conda-forge", "https://repo.prefix.dev/avcopan/automech"]
 platforms = ["linux-64"]
 preview = ["pixi-build"]
 requires-pixi = ">=0.82"
 
 [dependencies]
 ktcompute = { path = "." }
+# Toggle with `pixi run local start|stop` (see scripts/local.sh)
+# ktdata = { path = "../ktdata" }  # local:true
 
 [package]
 name = "ktcompute"
@@ -20,6 +22,7 @@ ignore-pypi-mapping = false
 
 [package.build.config.pypi-conda-map]
 # Add name mappings for packages not on conda-forge
+ktdata = "ktdata"  # from the avcopan/automech channel
 
 [package.host-dependencies]
 # Python and UV are automatically included
@@ -32,9 +35,17 @@ dev = { features = ["dev", "test"], solve-group = "default"}
 # (`==` pins on in-house packages stay at their release)
 test-lowest = { features = ["test", "lowest"] }
 
+[feature.test]
+# MESS, for the messpf back-end's integration tests
+channels = ["https://prefix.dev/automech"]
+
 [feature.test.dependencies]
 pytest = ">=9.1.1"
 pytest-cov = ">=7.1.0"
+# The two back-ends, so the integration tests run and compare both
+mess = ">=2026.11.0"
+autotherm = "==0.0.0"  # local:false
+# autotherm = { path = "../autotherm" }  # local:true
 
 [feature.test.tasks]
 test = { cmd = "pytest", default-environment = "test" }
