@@ -6,7 +6,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Andreas V. Copan", email = "avcopan@uga.edu"}]
 dependencies = [
-    "ktdata==0.0.0",
+    "ktdata==0.0.1",
 ]
 requires-python = ">= 3.13"
 
