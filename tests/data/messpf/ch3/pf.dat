@@ -1,0 +1,6 @@
+Natural log of the partition function, its derivatives, entropy, and thermal capacity:
+T, K           CH3          CH3          CH3          CH3          CH3
+               Z_0          Z_1          Z_2 S, cal/mol/K C, cal/mol/K
+300        63.8035     0.010631 -3.00251e-05      46.3994      9.29285
+1000       68.2698   0.00445846 -2.82455e-06      60.1893      14.0939
+298.2      63.7843    0.0106854 -3.04146e-05      46.3435      9.27668

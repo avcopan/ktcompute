@@ -1,0 +1,10 @@
+Model::RRHO::RRHO:  starts
+   Model::new_core:  starts
+      Model::RigidRotor::RigidRotor:  starts
+         molecular geometry will be used to estimate rotational constants
+         rotational configuration: nonlinear
+         rotational constants[1/cm]:    9.56672   9.56044   4.78179
+      Model::RigidRotor::RigidRotor:  done, cpu time[sec] = 0.21525, elapsed time[sec] = 0
+   Model::new_core:  done, cpu time[sec] = 0.215411, elapsed time[sec] = 0
+   ground state energy = 0 kcal/mol
+Model::RRHO::RRHO:  done, cpu time[sec] = 0.239813, elapsed time[sec] = 0

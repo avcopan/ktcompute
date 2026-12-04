@@ -54,7 +54,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[43ceddc3] @ .
+      - conda_source: ktcompute[d14dd691] @ .
   dev:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -249,7 +249,7 @@ environments:
       - conda: https://prefix.dev/automech/linux-64/mess-2026.11.0-ha35fb5c_0.conda
       - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.0.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[43ceddc3] @ .
+      - conda_source: ktcompute[d14dd691] @ .
       - pypi: https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0f/40/63a5f02cc09655207d004d33a9cda248b5f5fbc7b2ccccd81142817a06a4/argon2_cffi_bindings-26.2.0-cp315-abi3.abi3t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
@@ -373,7 +373,7 @@ environments:
       - conda: https://prefix.dev/automech/linux-64/mess-2026.11.0-ha35fb5c_0.conda
       - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.0.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[43ceddc3] @ .
+      - conda_source: ktcompute[d14dd691] @ .
   test-lowest:
     channels:
     - url: https://prefix.dev/automech/
@@ -438,7 +438,7 @@ environments:
       - conda: https://prefix.dev/automech/linux-64/mess-2026.11.0-ha35fb5c_0.conda
       - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.0.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[43ceddc3] @ .
+      - conda_source: ktcompute[d14dd691] @ .
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -3695,11 +3695,12 @@ packages:
   run_exports: {}
   size: 9296
   timestamp: 1796415504112
-- conda_source: ktcompute[43ceddc3] @ .
+- conda_source: ktcompute[d14dd691] @ .
   variants:
     target_platform: noarch
   depends:
   - ktdata ==0.0.2
+  - numpy >=2.2
   - pint >=0.24
   - python *
   - python >=3.13

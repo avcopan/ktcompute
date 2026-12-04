@@ -42,4 +42,5 @@ class NativeOutput:
 
     directory: Path | None
     stdout: str = ""
+    returncode: int | None = None
     value: Any = None
