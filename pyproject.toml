@@ -53,11 +53,11 @@ include = [
 root_package = "ktcompute"
 
 [[tool.importlinter.contracts]]
-name = "Module Layering"
+name = "Codecs never import compute"
 type = "layers"
 layers = [
-    "ktcompute.layer2",
-    "ktcompute.layer1",
+    "(ktcompute.compute)",
+    "ktcompute.codec",
 ]
 
 # Pytest configurations
