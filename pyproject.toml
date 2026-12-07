@@ -58,9 +58,15 @@ root_package = "ktcompute"
 name = "Codecs never import compute"
 type = "layers"
 layers = [
-    "(ktcompute.compute)",
+    "ktcompute.compute",
     "ktcompute.codec",
 ]
+
+[[tool.importlinter.contracts]]
+name = "Codecs import nothing from ktcompute outside ktcompute.codec"
+type = "forbidden"
+source_modules = ["ktcompute.codec"]
+forbidden_modules = ["ktcompute.*"]
 
 # Pytest configurations
 [tool.pytest.ini_options]
