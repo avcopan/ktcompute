@@ -39,6 +39,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pydantic-core-2.50.5-py315h9eb62c9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.15.2-hbb36913_103_cp315.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/scipy-1.18.1-py315h50affdf_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -48,13 +49,15 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pint-0.26.2-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/platformdirs-4.14.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/pyparsing-3.3.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing-inspection-0.4.5-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[d14dd691] @ .
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autogeom-0.0.7-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.3-pyh4616a5c_0.conda
+      - conda_source: ktcompute[38b181a4] @ .
   dev:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -213,6 +216,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-extra-types-2.11.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-settings-2.16.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/pyparsing-3.3.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytest-9.2.0-pyhc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytest-cov-7.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-abi3-3.15-h97fd899_3.conda
@@ -248,9 +252,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.55.0-h63dd434_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://prefix.dev/automech/linux-64/mess-2026.11.0-ha35fb5c_0.conda
-      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.2-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[d14dd691] @ .
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autogeom-0.0.7-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.3-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.3-pyh4616a5c_0.conda
+      - conda_source: ktcompute[38b181a4] @ .
       - pypi: https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0f/40/63a5f02cc09655207d004d33a9cda248b5f5fbc7b2ccccd81142817a06a4/argon2_cffi_bindings-26.2.0-cp315-abi3.abi3t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
@@ -364,6 +369,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/pyparsing-3.3.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytest-9.2.0-pyhc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytest-cov-7.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
@@ -373,9 +379,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://prefix.dev/automech/linux-64/mess-2026.11.0-ha35fb5c_0.conda
-      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.2-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[d14dd691] @ .
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autogeom-0.0.7-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.3-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.3-pyh4616a5c_0.conda
+      - conda_source: ktcompute[38b181a4] @ .
   test-lowest:
     channels:
     - url: https://prefix.dev/automech/
@@ -429,6 +436,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.5.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.11.1-pyh3cfb1c2_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.7.2-py_0.tar.bz2
+      - conda: https://conda.anaconda.org/conda-forge/noarch/pyparsing-3.3.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytest-9.1.1-pyhc364b38_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytest-cov-7.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.13-9_cp313.conda
@@ -439,9 +447,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.12.2-pyha770c72_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
       - conda: https://prefix.dev/automech/linux-64/mess-2026.11.0-ha35fb5c_0.conda
-      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.2-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-      - conda_source: ktcompute[d14dd691] @ .
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autogeom-0.0.7-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.3-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.3-pyh4616a5c_0.conda
+      - conda_source: ktcompute[38b181a4] @ .
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -3139,6 +3148,30 @@ packages:
   run_exports: {}
   size: 724340
   timestamp: 1603559026878
+- conda: https://conda.anaconda.org/conda-forge/noarch/pyparsing-3.3.2-pyhcf101f3_0.conda
+  sha256: 417fba4783e528ee732afa82999300859b065dc59927344b4859c64aae7182de
+  md5: 3687cc0b82a8b4c17e1f0eb7e47163d5
+  depends:
+  - python >=3.10
+  - python
+  license: MIT
+  license_family: MIT
+  run_exports: {}
+  size: 110893
+  timestamp: 1769003998136
+- conda: https://conda.anaconda.org/conda-forge/noarch/pyparsing-3.3.3-pyh5ded981_0.conda
+  sha256: dc10d64d4b9a1310083b2f563416ab45560ee2a04fd6baab40f223f2b1ab37bc
+  md5: 8bf43ae1312e9b966063459e04c20fa7
+  depends:
+  - python >=3.11
+  - python
+  license: MIT
+  license_family: MIT
+  purls:
+  - pkg:pypi/pyparsing?source=compressed-mapping
+  run_exports: {}
+  size: 114046
+  timestamp: 1790063282695
 - conda: https://conda.anaconda.org/conda-forge/noarch/pytest-9.1.1-pyhc364b38_2.conda
   sha256: 430051d80765207a7d782b2b188230ba1489d35c6e75fd9903f76cb9fda4af16
   md5: 64c98a12c4e23eb238bf66bbecafdf3c
@@ -3722,37 +3755,53 @@ packages:
   run_exports: {}
   size: 1077731
   timestamp: 1794434457102
-- conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.2-pyh4616a5c_0.conda
-  sha256: c2bf2186e28a339d90968a98f843d0e54b91207c68b54206095dfaa581ba188a
-  md5: 352294826d2558409e93adb3c55d224c
+- conda: https://repo.prefix.dev/avcopan/automech/noarch/autogeom-0.0.7-pyh4616a5c_0.conda
+  sha256: d04f3bc2226ed1b3988e516bacf75f65978a2dc3fdf2f24fc9789b10890f0798
+  md5: 266f2fbbd9b895b0dd1e2b22dccef0c8
   depends:
   - python >=3.13
   - python *
-  - ktdata ==0.0.2
+  - numpy >=2.2
+  - pint >=0.24
+  - pydantic >=2.11
+  - pyparsing >=3.3.2
+  - scipy >=1.15
+  license: MIT
+  run_exports: {}
+  size: 36293
+  timestamp: 1796767717604
+- conda: https://repo.prefix.dev/avcopan/automech/noarch/autotherm-0.1.3-pyh4616a5c_0.conda
+  sha256: 55824957a0f364945081d1b396fa1f908bc1be381bb0c989a6b9ae8773af45c9
+  md5: d4be2afdee66e79db7a068c37105876e
+  depends:
+  - python >=3.13
+  - python *
+  - ktdata ==0.0.3
   - numpy >=2.2
   - pint >=0.24.4
   - scipy >=1.15
   license: MIT
   run_exports: {}
-  size: 8275
-  timestamp: 1796743451324
-- conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.2-pyh4616a5c_0.conda
-  sha256: f7b8bcaa820b37823a8a2474273a3fbcdb8fa18e7bb99aede81cb1be7bb1091b
-  md5: 091288142856c6354441b3f7cdb3a473
+  size: 9245
+  timestamp: 1796768816255
+- conda: https://repo.prefix.dev/avcopan/automech/noarch/ktdata-0.0.3-pyh4616a5c_0.conda
+  sha256: 2d195585b1d6c1e73dea8ecb2bc8d14e9e5c916a85c7fb5d54329e0b8adb186c
+  md5: 34d8d82a202d666cc8a8f1f9c643b64a
   depends:
   - python >=3.13
   - python *
+  - autogeom ==0.0.7
   - numpy >=2.2
   - pydantic >=2.11
   license: MIT
   run_exports: {}
-  size: 9296
-  timestamp: 1796415504112
-- conda_source: ktcompute[d14dd691] @ .
+  size: 6794
+  timestamp: 1796768325420
+- conda_source: ktcompute[38b181a4] @ .
   variants:
     target_platform: noarch
   depends:
-  - ktdata ==0.0.2
+  - ktdata ==0.0.3
   - numpy >=2.2
   - pint >=0.24
   - python *

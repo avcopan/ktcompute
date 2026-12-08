@@ -12,4 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   importing it only when the calculation runs, and returns its output with autotherm's
   version. Keywords are rejected, since autotherm takes no settings.
 
+### Changed
+
+- Require ktdata 0.0.3
+
 ## [0.0.1] - 2026-11-11
