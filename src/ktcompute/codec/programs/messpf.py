@@ -10,7 +10,9 @@ Encode writes the species to ``pf.inp`` and runs ``messpf pf.inp``:
 - A molecule's model is ``RRHO`` (geometry, ``Core RigidRotor`` with its
   symmetry factor, frequencies, electronic levels, and ``ZeroEnergy`` relative
   to the species' ground energy); an atom's is ``Atom`` (its name for MESS's
-  mass, electronic levels, no energy keyword).
+  mass, electronic levels, no energy keyword). The electronic levels are the
+  ground level, at 0 with degeneracy 2S + 1 (or the conformer's
+  ``ground_degeneracy``), then the conformer's excited levels.
 
 Decode reads the T, Z_0, Z_1 and Z_2 columns of ``pf.dat``, without the 298.2 K
 row that MESS appends. A run that failed (a nonzero exit status, or no table in
@@ -178,10 +180,11 @@ def _model_block(conformer: Conformer, offset: float) -> str:
     # Geometry, followed by "+++" base class separator
     if not conformer.is_atom:
         lines.append(f"Geometry[angstrom]  {conformer.atom_count}")
-        coordinates = conformer.coordinates.tolist()
+        symbols = conformer.geometry.symbols
+        coordinates = conformer.geometry.coordinates.tolist()
         geometry = "\n".join(
             f"{s:<2s} {x:10.6f} {y:10.6f} {z:10.6f}"
-            for s, (x, y, z) in zip(conformer.symbols, coordinates, strict=True)
+            for s, (x, y, z) in zip(symbols, coordinates, strict=True)
         )
         lines.append(_indent(geometry))
         lines.append("+++")
@@ -192,7 +195,7 @@ def _model_block(conformer: Conformer, offset: float) -> str:
         lines.append("End")
     else:
         # An atom's mass: MESS's own, by name
-        lines.append(f"Name  {conformer.symbols[0]}")
+        lines.append(f"Name  {conformer.geometry.symbols[0]}")
 
     # Frequencies
     if conformer.frequencies:
@@ -200,12 +203,10 @@ def _model_block(conformer: Conformer, offset: float) -> str:
         frequencies = " ".join(f"{f:.1f}" for f in conformer.frequencies)
         lines.append(_indent(frequencies))
 
-    # Electronic levels
-    lines.append(f"ElectronicLevels[1/cm]  {len(conformer.electronic_levels)}")
-    lines.extend(
-        _indent(f"{level.energy:.1f} {level.degeneracy}")
-        for level in conformer.electronic_levels
-    )
+    # Electronic levels: the ground level (at 0), then the excited ones
+    levels = [conformer.ground_level, *conformer.excited_levels]
+    lines.append(f"ElectronicLevels[1/cm]  {len(levels)}")
+    lines.extend(_indent(f"{level.energy:.1f} {level.degeneracy}") for level in levels)
 
     # Energy offset (an atom takes none)
     if not conformer.is_atom:

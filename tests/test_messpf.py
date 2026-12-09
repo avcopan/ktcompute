@@ -5,8 +5,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from autogeom import Geometry
 from ktdata.partition import PartitionFunctionInput
-from ktdata.species import Conformer, ElectronicLevel, Species
+from ktdata.species import Conformer, Species
 
 from ktcompute.codec.exceptions import CalculationError
 from ktcompute.codec.native import NativeOutput
@@ -30,9 +31,7 @@ def ch3_pair_input(ch3_input: PartitionFunctionInput) -> PartitionFunctionInput:
 def h_atom_input() -> PartitionFunctionInput:
     """The H atom: one doublet level."""
     conformer = Conformer(
-        symbols=["H"],
-        coordinates=[[0.0, 0.0, 0.0]],
-        electronic_levels=[ElectronicLevel(energy=0.0, degeneracy=2)],
+        geometry=Geometry(symbols=["H"], coordinates=[[0, 0, 0]], charge=0, spin=1),
         zero_energy=-0.5,
     )
     species = Species(name="H", conformers=[conformer])

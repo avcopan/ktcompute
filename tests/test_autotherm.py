@@ -5,6 +5,7 @@ import sys
 
 import numpy as np
 import pytest
+from autogeom import Geometry
 from ktdata.partition import PartitionFunctionInput
 from ktdata.species import Conformer, ElectronicLevel, Species
 
@@ -20,36 +21,70 @@ def ch4() -> Conformer:
     """CH4: tetrahedral, C-H 1.09 Å, sigma 12, and one singlet level."""
     a = 1.09 / np.sqrt(3.0)
     return Conformer(
-        symbols=["C", "H", "H", "H", "H"],
-        coordinates=[
-            [0.0, 0.0, 0.0],
-            [a, a, a],
-            [a, -a, -a],
-            [-a, a, -a],
-            [-a, -a, a],
-        ],
+        geometry=Geometry(
+            symbols=["C", "H", "H", "H", "H"],
+            coordinates=[
+                [0.0, 0.0, 0.0],
+                [a, a, a],
+                [a, -a, -a],
+                [-a, a, -a],
+                [-a, -a, a],
+            ],
+            charge=0,
+            spin=0,
+        ),
         frequencies=[1306.0] * 3 + [1534.0] * 2 + [2917.0] + [3019.0] * 3,
         symmetry_factor=12.0,
-        electronic_levels=[ElectronicLevel(energy=0.0, degeneracy=1)],
         zero_energy=-40.4,
+    )
+
+
+def hcn() -> Conformer:
+    """HCN: linear, sigma 1, and one singlet level."""
+    return Conformer(
+        geometry=Geometry(
+            symbols=["H", "C", "N"],
+            coordinates=[[0.0, 0.0, -1.065], [0.0, 0.0, 0.0], [0.0, 0.0, 1.153]],
+            charge=0,
+            spin=0,
+        ),
+        frequencies=[712.0, 712.0, 2097.0, 3311.0],
+        symmetry_factor=1.0,
+        zero_energy=-93.4,
     )
 
 
 def ch3_pyramidal(ch3: Conformer) -> Conformer:
     """A made-up second CH3 conformer: sigma 3, a softer umbrella, and 2 mEh higher."""
+    geometry = ch3.geometry.model_dump() | {
+        "coordinates": [
+            [0.0, 0.0, 0.0],
+            [1.06, 0.0, 0.25],
+            [-0.53, 0.918, 0.25],
+            [-0.53, -0.918, 0.25],
+        ]
+    }
     return Conformer.model_validate(
         {
             **ch3.model_dump(),
-            "coordinates": [
-                [0.0, 0.0, 0.0],
-                [1.06, 0.0, 0.25],
-                [-0.53, 0.918, 0.25],
-                [-0.53, -0.918, 0.25],
-            ],
+            "geometry": geometry,
             "frequencies": [500.0, 1262.0, 1262.0, 3186.0, 3275.0, 3275.0],
             "symmetry_factor": 3.0,
             "zero_energy": -39.798,
         }
+    )
+
+
+def o_3p() -> Conformer:
+    """O(3P): ground degeneracy 5 (3P2, not 2S + 1 = 3), and the 3P1 and 3P0 levels."""
+    return Conformer(
+        geometry=Geometry(symbols=["O"], coordinates=[[0, 0, 0]], charge=0, spin=2),
+        ground_degeneracy=5,
+        excited_levels=[
+            ElectronicLevel(energy=158.5, degeneracy=3),
+            ElectronicLevel(energy=226.5, degeneracy=1),
+        ],
+        zero_energy=-75.0,
     )
 
 
@@ -108,7 +143,7 @@ def test_the_codec_loads_without_autotherm_and_fails_when_called(
 
 
 @needs_messpf
-@pytest.mark.parametrize("name", ["CH3", "CH4", "CH3-union"])
+@pytest.mark.parametrize("name", ["CH3", "CH4", "CH3-union", "HCN", "O"])
 def test_autotherm_agrees_with_messpf(
     name: str, ch3_input: PartitionFunctionInput
 ) -> None:
@@ -122,6 +157,8 @@ def test_autotherm_agrees_with_messpf(
         "CH3": ch3_input.species,
         "CH4": Species(name="CH4", conformers=[ch4()]),
         "CH3-union": Species(name="CH3", conformers=[ch3, ch3_pyramidal(ch3)]),
+        "HCN": Species(name="HCN", conformers=[hcn()]),
+        "O": Species(name="O", conformers=[o_3p()]),
     }[name]
     autotherm, messpf = (
         compute(

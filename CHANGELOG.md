@@ -15,5 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Require ktdata 0.0.3
+- The `messpf` codec reads ktdata's new `Conformer`: the geometry block from
+  `conformer.geometry`, and `ElectronicLevels` as the ground level (0, 2S + 1 or
+  `ground_degeneracy`) followed by the excited levels.
 
 ## [0.0.1] - 2026-11-11
