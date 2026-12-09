@@ -6,7 +6,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Andreas V. Copan", email = "avcopan@uga.edu"}]
 dependencies = [
-    "ktdata==0.0.3",
+    "ktdata==0.0.4",
     "numpy>=2.2",
     "pint>=0.24",
 ]
