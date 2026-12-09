@@ -1,0 +1,2 @@
+partition_function: temperature list has not been initialized
+terminate called after throwing an instance of 'Error::Init'

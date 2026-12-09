@@ -1,0 +1,17 @@
+Species  CH3
+  RRHO
+    Geometry[angstrom]  4
+      C    0.000000   0.000000   0.000000
+      H    1.080000   0.000000   0.000000
+      H   -0.540000   0.935000   0.000000
+      H   -0.540000  -0.935000   0.000000
+    +++
+    Core RigidRotor
+      SymmetryFactor  6.0
+    End
+    Frequencies[1/cm]  6
+      619.0 1262.0 1262.0 3186.0 3275.0 3275.0
+    ElectronicLevels[1/cm]  1
+      0.0 2
+    ZeroEnergy[kcal/mol]  0.000000
+  End

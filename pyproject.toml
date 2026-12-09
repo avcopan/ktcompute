@@ -6,7 +6,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Andreas V. Copan", email = "avcopan@uga.edu"}]
 dependencies = [
-    "ktdata==0.0.1",
+    "ktdata==0.0.4",
+    "numpy>=2.2",
+    "pint>=0.24",
 ]
 requires-python = ">= 3.13"
 
@@ -53,12 +55,18 @@ include = [
 root_package = "ktcompute"
 
 [[tool.importlinter.contracts]]
-name = "Module Layering"
+name = "Codecs never import compute"
 type = "layers"
 layers = [
-    "ktcompute.layer2",
-    "ktcompute.layer1",
+    "ktcompute.compute",
+    "ktcompute.codec",
 ]
+
+[[tool.importlinter.contracts]]
+name = "Codecs import nothing from ktcompute outside ktcompute.codec"
+type = "forbidden"
+source_modules = ["ktcompute.codec"]
+forbidden_modules = ["ktcompute.*"]
 
 # Pytest configurations
 [tool.pytest.ini_options]
