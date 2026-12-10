@@ -111,6 +111,18 @@ def test_encode_writes_the_relative_temperature_increment_keyword(
     assert _values(text, "RelativeTemperatureIncrement") == [0.002]
 
 
+def test_encode_writes_the_temperatures_unrounded(
+    ch3_input: PartitionFunctionInput,
+) -> None:
+    """298.15 K reaches MESS as 298.15, not rounded to 298.1."""
+    inp = PartitionFunctionInput.model_validate(
+        {**ch3_input.model_dump(), "temperatures": [298.15, 1000.0]}
+    )
+    text = messpf.encode(inp).files[messpf.INPUT_FILE]
+    (line,) = (x for x in text.splitlines() if x.startswith("TemperatureList[K]"))
+    assert line.split()[1:] == ["298.15", "1000.0"]
+
+
 @pytest.mark.skipif(shutil.which("messpf") is None, reason="messpf is not installed")
 @pytest.mark.parametrize("name", ["ch3_input", "ch3_pair_input", "h_atom_input"])
 def test_encoded_input_runs_in_messpf_without_warnings(
