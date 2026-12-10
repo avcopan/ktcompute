@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Depends on `ktdata==0.0.5` (was 0.0.4); the integration tests use autotherm 0.1.6.
+
 ### Fixed
 - The `messpf` codec rounded temperatures to 0.1 K in the MESS input, so 298.15 K ran (and was returned) as 298.1 K. They are now written with every digit.
 
