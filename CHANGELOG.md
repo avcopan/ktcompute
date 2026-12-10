@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- The `messpf` codec rounded temperatures to 0.1 K in the MESS input, so 298.15 K ran (and was returned) as 298.1 K. They are now written with every digit.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

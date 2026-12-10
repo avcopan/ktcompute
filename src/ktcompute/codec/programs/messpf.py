@@ -152,7 +152,10 @@ def _input(inp: PartitionFunctionInput) -> str:
     """The text of ``pf.inp``."""
     lines = []
 
-    temperature_list = " ".join(f"{t:.1f}" for t in inp.temperatures)
+    # Every digit given: 298.15 K must not become 298.1 K (MESS reads it as given)
+    temperature_list = " ".join(
+        np.format_float_positional(t, trim="0") for t in inp.temperatures
+    )
     lines.append(f"TemperatureList[K]  {temperature_list}")
     increment = inp.keywords.get("relative_temperature_increment", 0.001)
     lines.append(f"RelativeTemperatureIncrement  {increment}")
